@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kasetçi: güncelle</title>
+<style>body{background:#181425;color:#ead4aa;font-family:sans-serif;text-align:center;padding:40px 20px;font-size:20px}b{color:#fee761}</style></head>
+<body><p><b>KASETÇİ</b></p><p id="d">Eski kopya temizleniyor...</p>
+<script>
+(function(){
+  var d=document.getElementById('d');
+  function bitti(){d.textContent='Tamam. Oyun yeni sürümle açılıyor...';setTimeout(function(){location.replace('index.html');},1200);}
+  try{
+    var p=window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(a){return caches.delete(a);}));}):Promise.resolve();
+    p.then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations():[];})
+     .then(function(g){return Promise.all(g.map(function(a){return a.unregister();}));})
+     .then(bitti).catch(bitti);
+  }catch(x){bitti();}
+})();
+</script></body></html>

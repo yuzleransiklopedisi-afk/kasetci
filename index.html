@@ -97,6 +97,7 @@ body {
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kasetçi">
+<script>(function(){try{if(!('serviceWorker' in navigator)||!window.caches)return;fetch('index.service.worker.js?s='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=t.match(/CACHE_VERSION = '([^']+)'/);if(!m)return;return caches.keys().then(function(k){if(!k.length)return;for(var i=0;i<k.length;i++){if(k[i].indexOf(m[1])>=0)return;}if(sessionStorage.getItem('kasetci_yenilendi'))return;sessionStorage.setItem('kasetci_yenilendi','1');return Promise.all(k.map(function(a){return caches.delete(a);})).then(function(){return navigator.serviceWorker.getRegistrations();}).then(function(g){return Promise.all(g.map(function(a){return a.unregister();}));}).then(function(){location.reload();});});}).catch(function(){});}catch(x){}})();</script>
 	</head>
 	<body>
 		<canvas id="canvas">
