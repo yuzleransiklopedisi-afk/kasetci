@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797769599|6093183';
+const CACHE_VERSION = '1797770837|2120199';
 /** @type {string} */
 const CACHE_PREFIX = 'Kasetçi-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
